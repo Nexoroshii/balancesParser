@@ -124,6 +124,8 @@ python -m pyparser.phase1 --folder "excel\07.02"
 Примеры уже настроенных нетривиальных случаев:
 - `INV-*` → IMPEX (поле FARM внутри игнорируем);
 - файлы «Реализация товаров и услуг» = инвойсы Floralchain → столбец **GREENDEAL**;
+  счета за перелёт «Floral Chain Cargo» (t_common) → **FLORALCHAIN**; AWB «FCL HAWB/MAWB»
+  пропускаются (Rate 1.00: Total Prepaid = вес в кг, не деньги);
 - `INVOICE 536647` и др. Airflo B.V. → **AIRFLO** (ключ по VAT `NL813909867B01`);
 - сканы Buds&Blooms → **BUDS BLOOMS** (ключ `BUDS AND BLOOMS`, OCR).
 
