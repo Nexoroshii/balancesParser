@@ -128,11 +128,16 @@ FARM_ALIASES = {
     # 11.19: новая ферма, колонки в балансе нет — создаётся в конце (NEW_COLUMNS)
     "COLORFULROSES": "COLORFULROSES",        # COLORFULROSES SAS, Ecuador, Vía Tocachi (Invoice_GLOBALGREENDECO_000007020.pdf, GLOBAL SAMPLE)
     "COLORFULROSESEC.COM": "COLORFULROSES",  # домен в email
+    "MIRACLEGARDEN": "MIRACLE GARDEN",       # Latacunga, email facturacion@miraclegarden.ec (Factura_13868.pdf, 11.26, GLOBAL-SAMPLE)
+    "0591753290001": "MIRACLE GARDEN",       # RUC
+    "ROSADEX": "ROSADEX",                    # Hacienda la Compañia (#418480, 11.26, GLOBAL SAMPLE)
+    "1791265009001": "ROSADEX",              # RUC
 }
 
 # Поставщики, которых ещё нет в балансе — их блок создаётся в конце Лист1.
 NEW_COLUMNS = {"BLESS FLOWER", "PINANGO CUASCOTA ALEXANDRA PATRICIA", "BOSQUEFLOWERS SA",
-               "Equinox roses", "ALISSROSES", "COLORFULROSES"}
+               "Equinox roses", "ALISSROSES", "COLORFULROSES",
+               "MIRACLE GARDEN", "ROSADEX"}
 
 FREIGHT_ALIASES = {
     "INTERNATIONAL FLOWER CARGO": "IFC(разбивка колумбия)",
@@ -145,10 +150,10 @@ FREIGHT_ALIASES = {
     # отдельную колонку ONETEAM (раньше относили к PACIFIC). «ATLAS AIR» — это перевозчик,
     # а не агент, по нему поставщика не определяем.
     "ONETEAMCARGO": "ONETEAM",
-    "FLORALCHAIN": "GREENDEAL",   # фрахтовые инвойсы Floralchain (KQ Freight Terminals) из t_common — та же компания, что и в FARM_ALIASES
-    # «FCL HAWB ... PLATINA-GGD» (10.15): AWB + цветочный инвойс Floralchain на последней
-    # странице. Берём только фрахт (Total Prepaid), цветочный инвойс ВСЕГДА пропускаем
-    # (решение юзера 2026-10-16) — метка Total Prepaid приоритетнее TOTAL инвойса.
+    # счета за перелёт «Floral Chain Cargo» (PURE AIRFREIGHT, INVOICE TOTAL) из t_common —
+    # в свою колонку FLORALCHAIN; «Реализация товаров» той же компании идёт в GREENDEAL
+    # через FARM_ALIASES (решение юзера 2026-11-26). AWB «FCL HAWB/MAWB» пропускаются в extract().
+    "FLORALCHAIN": "FLORALCHAIN",
 }
 
 # Правила по имени файла (приоритетнее поиска по тексту).

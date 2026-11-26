@@ -546,6 +546,11 @@ def extract(doc: Doc, is_freight: bool = False) -> Extraction:
     if re.search(r"PACKING\s*LIST", up_all) and not re.search(r"INVOICE|FACTURA", up_all):
         return Extraction(doc.path, doc.kind, canon, key, src, None, [], date, cur,
                           "skip", ["packing list (не инвойс) — пропущен"], [])
+    # AWB Floralchain («FCL HAWB/MAWB ...»): Rate 1.00, т.е. Total Prepaid = вес в кг, а не
+    # деньги; реальный фрахт выставляется отдельным счётом «Floral Chain Cargo» (решение юзера 2026-11-26).
+    if key == "FLORALCHAIN" and re.search(r"AIR\s*WAYBILL", up_all):
+        return Extraction(doc.path, doc.kind, canon, key, src, None, [], date, cur,
+                          "skip", ["AWB Floralchain (вес, не сумма) — пропущен"], [])
     if doc.meta.get("ocr"):
         notes.append("распознано через OCR — сверьте сумму")
     # фрахт из OCR: если нашли явную метку «Total Prepaid» — пишем автоматически
