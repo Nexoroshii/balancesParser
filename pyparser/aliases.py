@@ -131,13 +131,15 @@ FARM_ALIASES = {
     "MIRACLEGARDEN": "MIRACLE GARDEN",       # Latacunga, email facturacion@miraclegarden.ec (Factura_13868.pdf, 11.26, GLOBAL-SAMPLE)
     "0591753290001": "MIRACLE GARDEN",       # RUC
     "ROSADEX": "ROSADEX",                    # Hacienda la Compañia (#418480, 11.26, GLOBAL SAMPLE)
+    # 12.03: новая ферма (Kenya, Nakuru), колонки нет — создаётся в конце (NEW_COLUMNS)
+    "FLORENZA": "FLORENZA",                  # FLORENZA LTD (AR Invoice_11007410_20261201_093955.pdf)
     "1791265009001": "ROSADEX",              # RUC
 }
 
 # Поставщики, которых ещё нет в балансе — их блок создаётся в конце Лист1.
 NEW_COLUMNS = {"BLESS FLOWER", "PINANGO CUASCOTA ALEXANDRA PATRICIA", "BOSQUEFLOWERS SA",
                "Equinox roses", "ALISSROSES", "COLORFULROSES",
-               "MIRACLE GARDEN", "ROSADEX"}
+               "MIRACLE GARDEN", "ROSADEX", "FLORENZA"}
 
 FREIGHT_ALIASES = {
     "INTERNATIONAL FLOWER CARGO": "IFC(разбивка колумбия)",
@@ -171,6 +173,8 @@ SKIP_FILE_PATTERNS = [
     r"GRD-GGD.*\.XLSX$",    # манифест боксов AIRFLO (.xlsx, без сумм)
     r"^GLOBAL-(F|FFG|IA),", # сводник-манифест «GLOBAL-FFG, GLOBAL-IA <дата>.xlsx» / «GLOBAL-F, GLOBAL-FFG 11.11.xlsx»
     r"^GLOBAL-(F|FFG|IA)\s+\d{2}\.\d{2}\.XLSX$",  # тот же манифест (без запятой): «GLOBAL-F 11.08.xlsx» — BOX FOB=0, суммы нет
+    r"^[\w-]+(,\s*[\w-]+)+\s+\d{2}\.\d{2}\.XLSX$",  # любой сводник «<клиент>, <клиент>, ... ДД.ММ.xlsx» — всегда без цен
+                                                     # («GGD, GGD-KA4ANV, GGD-LURB, GLOBAL-IA 01.12.xlsx», 12.03)
     r"^CARGOWISE EXPORT",   # манифест веса CargoWise (Shipper/Consignee/Weight, без сумм)
     r"^DIMENSIONMARCACION", # «DimensionMarcacionPallet-OTC-<AWB>.xlsx» (11.19) — REPORTE DIMENSIONES OneTeam:
                             # габариты/вес по фермам, сумм нет (вес уходил в «сумму»)
