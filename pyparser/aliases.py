@@ -133,13 +133,18 @@ FARM_ALIASES = {
     "ROSADEX": "ROSADEX",                    # Hacienda la Compañia (#418480, 11.26, GLOBAL SAMPLE)
     # 12.03: новая ферма (Kenya, Nakuru), колонки нет — создаётся в конце (NEW_COLUMNS)
     "FLORENZA": "FLORENZA",                  # FLORENZA LTD (AR Invoice_11007410_20261201_093955.pdf)
+    # 12.17: новые фермы (Ecuador), колонок нет — создаются в конце (NEW_COLUMNS)
+    "SACHA ROSE": "SACHA ROSE",              # SACHA ROSE CIA. LTDA., Pifo (FACT EXPORTACION 0006272 ... GLOBAL - F.pdf)
+    "CABRERA OBANDO FRANKLIN": "CABRERA OBANDO FRANKLIN JEFFERSON",  # Latacunga, бренд ICEBERG (001002000008793.pdf)
+    "0504026444001": "CABRERA OBANDO FRANKLIN JEFFERSON",            # RUC
     "1791265009001": "ROSADEX",              # RUC
 }
 
 # Поставщики, которых ещё нет в балансе — их блок создаётся в конце Лист1.
 NEW_COLUMNS = {"BLESS FLOWER", "PINANGO CUASCOTA ALEXANDRA PATRICIA", "BOSQUEFLOWERS SA",
                "Equinox roses", "ALISSROSES", "COLORFULROSES",
-               "MIRACLE GARDEN", "ROSADEX", "FLORENZA"}
+               "MIRACLE GARDEN", "ROSADEX", "FLORENZA",
+               "SACHA ROSE", "CABRERA OBANDO FRANKLIN JEFFERSON"}
 
 FREIGHT_ALIASES = {
     "INTERNATIONAL FLOWER CARGO": "IFC(разбивка колумбия)",
