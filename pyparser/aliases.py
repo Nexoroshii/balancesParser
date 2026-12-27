@@ -86,6 +86,8 @@ FARM_ALIASES = {
     # «Clemente» на разных строках, 000062735-RM). Сам RUC короче общего ключа и проиграл бы.
     "LANCHIMBA TUTILLO MANUEL": "BLESS FLOWER",
     "1717637084001": "BLESS FLOWER",   # RUC Bless (общего ключа больше нет — RUC не проигрывает)
+    # 12.24: счёт за перелёт продублирован в ke — это фрахт, а не товар (ключ длиннее «FLORALCHAIN»)
+    "FLORAL CHAIN CARGO": "FLORALCHAIN",
     "FLORALCHAIN": "GREENDEAL",   # инвойсы Floralchain («Реализация товаров и услуг») пишем в колонку GREENDEAL
     "BUDS AND BLOOMS": "BUDS BLOOMS",
     "BUDSANDBLOOMS": "BUDS BLOOMS",     # из email/сайта, устойчиво к OCR-склейке
